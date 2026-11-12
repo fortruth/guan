@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 服务端注入：直连为 "./"，子路径部署为 "/site/"。所有资源与接口均以它为基准 -->
+  <base href="{{ base_href }}">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="./#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <p class="brand">
+        <span class="brand-badge" aria-hidden="true">{{ initial }}</span>
+        <span class="brand-text">{{ name }}<em>{{ role }}</em></span>
+      </p>
+      <nav class="site-nav" aria-label="章节导航">
+        {%- for section in sections %}
+        <a href="./#{{ section.key }}">{{ section.title }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首屏两行：主标题（定位）+ 副标题（谁的履历），文案同样来自 content.json 的 lede -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 class="hero-title" id="hero-title">{{ lede.title }}</h1>
+        <p class="hero-sub">{{ lede.subtitle }}</p>
+      </div>
+    </section>
+
+    {%- for section in sections %}
+    <section class="section" id="{{ section.key }}" aria-labelledby="{{ section.key }}-title">
+      <div class="wrap section-grid">
+        <p class="section-no" aria-hidden="true">{{ section.no }}</p>
+        <div class="section-body">
+          <h2 id="{{ section.key }}-title">{{ section.title }}</h2>
+          <!-- 文案唯一来源：content.json 的 sections[{{ section.key }}]，替换内容无需改模板 -->
+          <p class="copy" data-copy="{{ section.key }}">{{ section.text }}</p>
+          {%- if section.key == "contact" %}
+          <p class="actions">
+            <a class="btn" href="mailto:{{ contact.email }}">{{ contact.actionLabel }}</a>
+            <button class="btn btn-ghost" type="button" data-copy-button="{{ contact.email }}">{{ contact.copyLabel }}</button>
+            <span class="hint" data-copy-feedback role="status" aria-live="polite"></span>
+          </p>
+          {%- endif %}
+        </div>
+      </div>
+    </section>
+    {%- endfor %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© {{ year }} {{ name }} · 四段摘要版个人主页，详细履历可另行索取</p>
+      <p class="meta" data-live="stamp">内容更新于 {{ updated }} · {{ contact.note }}</p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

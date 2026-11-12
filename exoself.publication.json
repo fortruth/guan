@@ -1,0 +1,19 @@
+{
+  "kind": "app",
+  "title": "Sandy ｜ 资深投资人 · 金融科技企业家",
+  "description": "Sandy 的四段摘要版个人主页：我是谁、专业方向、代表成果、联系我；纯文字排版、无配图、窄屏自适应。",
+  "ui": { "entry": "/" },
+  "api": [
+    {
+      "method": "GET",
+      "path": "/api/profile",
+      "summary": "返回姓名、定位、更新时间与四段文案的结构化 JSON"
+    },
+    {
+      "method": "GET",
+      "path": "/healthz",
+      "summary": "健康检查，返回 {status: ok}"
+    }
+  ],
+  "requires": { "secrets": [], "config": ["BASE_PATH"] }
+}
